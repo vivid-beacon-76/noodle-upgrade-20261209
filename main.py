@@ -16,6 +16,8 @@ def build():
 
 def run():
     text = build()
+    assert text == TARGET
+    assert 1 <= len(text) <= 180
     print(text)
     try:
         _os.makedirs("/output", exist_ok=True)
