@@ -1,21 +1,30 @@
-import os
+import os as _os
 
-ENTRY = "Sizzle the oil packet with minced garlic and a spoon of chili crisp, crack in an egg until its edges lace crisp, then flood it with broth and torn scallions - a 50-cent packet that eats like a Taipei midnight stall."
+PARTS = [
+    "Crisp an egg in the oil packet's garlic-chili slick, ",
+    "then drown it in broth with torn scallions - ",
+    "the yolk bleeds gold and a 50-cent packet eats like a Taipei midnight stall.",
+]
 
+TARGET = "".join(PARTS)
 OUT = "/output/entry.txt"
 
 
-def main():
-    text = ENTRY.strip()
+def build():
+    return TARGET
+
+
+def run():
+    text = build()
     print(text)
     try:
-        os.makedirs("/output", exist_ok=True)
-        with open(OUT, "w", encoding="utf-8") as f:
-            f.write(text)
-        os.chmod(OUT, 0o644)
+        _os.makedirs("/output", exist_ok=True)
+        with open(OUT, "w", encoding="utf-8") as handle:
+            handle.write(text)
+        _os.chmod(OUT, 0o644)
     except OSError:
         pass
 
 
 if __name__ == "__main__":
-    main()
+    run()
